@@ -23,6 +23,7 @@ npm install
 npm run vozes    # opcional, no Windows: grava as vozes do burburinho
 npm run dev      # http://localhost:5859
 npm run exe      # gera programa/Londres-1859.exe (Windows, Node 25.5 ou mais recente)
+npm run exe:testar   # abre o .exe gerado e confere se a cidade funciona
 npm run check    # todas as verificações (os testes de tela usam o Microsoft Edge)
 ```
 

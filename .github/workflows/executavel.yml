@@ -1,0 +1,43 @@
+# Gera o Londres-1859.exe, confere se o jogo abre e o anexa a um rascunho em Releases.
+# Só roda quando alguém com acesso ao projeto pede, na aba Actions. Não publica nada:
+# quem decide publicar o rascunho é o autor.
+name: Gerar executável
+
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: Etiqueta do rascunho em Releases
+        required: true
+        default: v1.0.0
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+      - run: npm ci
+      - run: npm run exe
+      - run: npm run exe:testar
+      - name: Anexar ao rascunho
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSAO: ${{ inputs.versao }}
+        run: |
+          if [ "$(gh release view "$VERSAO" --json isDraft --jq .isDraft)" != true ]; then
+            echo "::error::Não há rascunho $VERSAO. Versões já publicadas não são alteradas."
+            exit 1
+          fi
+          (cd programa && sha256sum Londres-1859.exe LICENCAS.txt) | tee -a "$GITHUB_STEP_SUMMARY"
+          gh release upload "$VERSAO" programa/Londres-1859.exe programa/LICENCAS.txt --clobber
