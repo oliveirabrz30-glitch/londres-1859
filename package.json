@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "exe": "npm run build && node scripts/exe/gerar.mjs",
     "vozes": "node scripts/gravar-vozes.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",

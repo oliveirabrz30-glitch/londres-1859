@@ -2,7 +2,13 @@
 
 Mapa interativo vivo de uma Londres vitoriana sobrenatural, para campanhas de RPG. Roda inteiro no navegador, sem internet nem serviços externos.
 
-## Baixar e jogar (Windows)
+## Jogar no Windows sem instalar nada
+
+Baixe **Londres-1859.exe** em [Releases](../../releases) e abra com dois cliques. O jogo aparece em uma janela própria e funciona sem internet. O programa não tem assinatura digital, então o Windows pode avisar que o editor é desconhecido.
+
+A cidade fica salva neste computador. Para levá-la a outro, ou para trazer uma cidade criada pelo **iniciar.bat**, use **Arquivo** e exporte a campanha.
+
+## Jogar pelo código (Windows)
 
 1. Instale o [Node.js](https://nodejs.org), versão 22.22.2 ou mais recente.
 2. Nesta página, clique em **Code** e em **Download ZIP**. Extraia a pasta.
@@ -16,6 +22,7 @@ O jogo abre no navegador. Para sair, feche a janela preta. A internet só é usa
 npm install
 npm run vozes    # opcional, no Windows: grava as vozes do burburinho
 npm run dev      # http://localhost:5859
+npm run exe      # gera programa/Londres-1859.exe (Windows, Node 25.5 ou mais recente)
 npm run check    # todas as verificações (os testes de tela usam o Microsoft Edge)
 ```
 
